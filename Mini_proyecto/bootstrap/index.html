@@ -1,0 +1,344 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.10.5/font/bootstrap-icons.css">
+    <link href="bootstrap.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.1/font/bootstrap-icons.css">
+
+    <style>
+        body {
+            background-color: rgb(6, 14, 19);
+        }
+
+        /*Estilos pertenecientes al header*/
+        .text-header {
+            color: white;
+            transition: 0.5s;
+            border-radius: 10px;
+
+        }
+
+        .text-header:hover {
+            background-color: rgb(0, 255, 213);
+        }
+
+        .offcanvas {
+            background-color: rgb(9, 6, 19);
+        }
+
+        /*Adaptacion con menu "hamburguesa"*/
+        @media screen and (max-width: 767.9px) {
+
+            .offcanvas-header {
+                display: flex;
+                justify-content: center;
+            }
+
+            .offcanvas-header .navbar-brand {
+                margin: 0;
+            }
+
+            .navbar-nav .nav-item {
+                padding: 5px;
+            }
+        }
+
+        .body1 {
+            padding: 20px;
+        }
+
+        .carousel-inner {
+            max-height: 500px;
+        }
+
+        .carousel-item img {
+            width: 100%;
+            height: 640px;
+            object-fit: cover;
+            border-radius: 20px;
+
+        }
+
+        .blur::before {
+            content: "";
+            position: absolute;
+            inset: 0;
+            background: rgba(0, 0, 0, 0.4);
+        }
+
+        .carousel-caption {
+            top: 60px;
+            transform: translateY(0px);
+            padding: 30px;
+
+        }
+
+        .carousel-caption .texto {
+            margin-left: 30%;
+            margin-right: 30%;
+        }
+
+        .categorias {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            gap: 50px;
+        }
+
+        .categoria,
+        .categoria2,
+        .categoria3 {
+            width: 180px;
+            border-radius: 10px;
+        }
+
+
+        .categoria {
+            background-color: rgba(197, 197, 197, 0.664);
+        }
+
+        .categoria2 {
+            background-color: rgb(141, 68, 141);
+        }
+
+        .categoria3 {
+            background-color: rgb(141, 68, 72);
+        }
+
+        @media screen and (max-width: 770.9px) {
+
+            .carousel-caption .texto {
+                margin-left: 0;
+                margin-right: 0;
+            }
+
+            .categoria,
+            .categoria2,
+            .categoria3 {
+                text-align: center;
+                min-width: 100px;
+                border-radius: 10px;
+                font-size: 18px;
+            }
+
+            .navbar-toggler-icon {
+                background-image: url("data:image/svg+xml;charset=utf8,%3Csvg viewBox='0 0 30 30' xmlns='http://www.w3.org/2000/svg'%3E%3Cpath stroke='rgba(255, 255, 255, 1)' stroke-width='2' stroke-linecap='round' stroke-miterlimit='10' d='M4 7h22M4 15h22M4 23h22'/%3E%3C/svg%3E");
+            }
+
+        }
+
+        @media screen and (max-width: 476px) {
+            .carousel-caption {
+                top: 30px;
+            }
+
+            .categorias {
+                gap: 10px;
+            }
+
+            .categorias {
+                gap: 0;
+            }
+
+            .categoria,
+            .categoria2,
+            .categoria3 {
+                text-align: center;
+                min-width: 90px;
+                border-radius: 10px;
+                font-size: 12px;
+            }
+
+        }
+
+        .body2 {
+            color: white;
+        }
+
+
+        .card-game {
+            width: 100%;
+            border-radius: 16px;
+            background: #111;
+            transition: transform 0.3s ease;
+        }
+
+        .card-game img {
+            width: 100%;
+            min-height: 290px;
+            max-height: 250px;
+            height: 100%;
+            border-radius: 10px;
+            object-fit: cover;
+        }
+
+        .card-game:hover {
+            transform: scale(1.05);
+        }
+        .cartas{
+            padding-bottom: 20px;
+        }
+    </style>
+
+</head>
+
+<body>
+    <section class="container Cabecera">
+        <nav class="navbar navbar-expand-md">
+            <div class="container-fluid ">
+                <a class="navbar-brand">
+                    <img src="Bootstrap_logo.svg.png" width="30" alt=""> <!-- Logo por defecto de bootstrap-->
+                </a>
+                <button class="navbar-toggler" type="button" data-bs-toggle="offcanvas"
+                    data-bs-target="#offcanvasNavbar">
+                    <span class="navbar-toggler-icon"></span>
+                </button>
+
+                <div class="offcanvas offcanvas-end container-fluid" id="offcanvasNavbar">
+                    <div class="offcanvas-header">
+                        <a class="navbar-brand">
+                            <img class="img-fluid" src="Bootstrap_logo.svg.png" width="100" alt="">
+                            <!-- Logo por defecto de bootstrap-->
+                        </a>
+                    </div>
+
+                    <div class="offcanvas-body text-center">
+                        <ul class="navbar-nav justify-content-end flex-grow-1 3">
+                            <li class="nav-item"><a class="nav-link text-header" href="">Inicio</a></li>
+                            <li class="nav-item"><a class="nav-link text-header" href="">Registrarse/Iniciar Sesion</a>
+                            </li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </nav>
+    </section>
+
+    <section class="container body1">
+        <div id="carousel-games" class="carousel slide">
+            <div class="carousel-indicators">
+                <button type="button" data-bs-target="#carousel-games" data-bs-slide-to="0" class="active"></button>
+                <button type="button" data-bs-target="#carousel-games" data-bs-slide-to="1" class="active"></button>
+                <button type="button" data-bs-target="#carousel-games" data-bs-slide-to="2" class="active"></button>
+            </div>
+
+            <div class="carousel-inner">
+                <div class="carousel-item active">
+                    <div class="blur">
+                        <img src="../retro-game-background-tn8fvchwtnkq957r.jpg" alt="">
+                    </div>
+
+                    <div class="carousel-caption">
+                        <h1>Lorem ipsum dolor sit amet consectetur adipisicing elit.</h1>
+                        <p class="texto">Lorem, ipsum dolor sit amet consectetur adipisicing elit. Esse aut facere,
+                            veniam debitis consequuntur provident voluptates nulla dolor rerum. Animi.</p>
+                        <div class="categorias">
+                            <p class="categoria">PS1</p>
+                            <p class="categoria2">GameBoy</p>
+                            <p class="categoria3">Nintendo 64</p>
+                        </div>
+                    </div>
+
+                </div>
+
+                <div class="carousel-item">
+                    <div class="blur">
+                        <img src="the-top-100-video-games-of-all-time_53uq.jpg" class="img-fluid">
+                    </div>
+                    <div class="carousel-caption">
+                        <h1>Lorem ipsum dolor sit amet consectetur adipisicing elit.</h1>
+                        <p class="texto">Lorem, ipsum dolor sit amet consectetur adipisicing elit. Esse aut facere,
+                            veniam debitis consequuntur provident voluptates nulla dolor rerum. Animi.</p>
+                        <div class="categorias">
+                            <p class="categoria">PS1</p>
+                            <p class="categoria2">GameBoy</p>
+                            <p class="categoria3">Nintendo 64</p>
+                        </div>
+                    </div>
+
+                </div>
+
+                <div class="carousel-item">
+                    <div class="blur">
+                        <img src="LOL.jpg" alt="">
+                    </div>
+
+                    <div class="carousel-caption">
+                        <h1>Lorem ipsum dolor sit amet consectetur adipisicing elit.</h1>
+                        <p class="texto">Lorem, ipsum dolor sit amet consectetur adipisicing elit. Esse aut facere,
+                            veniam debitis consequuntur provident voluptates nulla dolor rerum. Animi.</p>
+                        <div class="categorias">
+                            <p class="categoria">PS1</p>
+                            <p class="categoria2">GameBoy</p>
+                            <p class="categoria3">Nintendo 64</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <button class="carousel-control-prev" type="button" data-bs-target="#carousel-games" data-bs-slide="prev">
+                <span class="carousel-control-prev-icon" aria-hidden="true"></span>
+                <span class="visually-hidden">Previous</span>
+            </button>
+
+            <button class="carousel-control-next" type="button" data-bs-target="#carousel-games" data-bs-slide="next">
+                <span class="carousel-control-next-icon" aria-hidden="true"></span>
+                <span class="visually-hidden">Next</span>
+            </button>
+
+        </div>
+    </section>
+
+    <section class="body2 container">
+        <h1 class="">Juegos / Animes</h1>
+
+        <div class="cartas row g-4">
+            <div class="col-6 col-sm-4 col-md-3 col-lg-2">
+                <div class="card-game">
+                    <img src="portada-crash-4.webp" alt="">
+                </div>
+            </div>
+
+            <div class="col-6 col-sm-4 col-md-3 col-lg-2">
+                <div class="card-game">
+                    <img src="Origen-LOL.webp" alt="">
+                </div>
+            </div>
+
+            <div class="col-6 col-sm-4 col-md-3 col-lg-2">
+                <div class="card-game">
+                    <img src="tom-clancy-s-rainbow-six-siege-x-tag-page-cover-art.avif" alt="">
+                </div>
+            </div>
+
+            <div class="col-6 col-sm-4 col-md-3 col-lg-2">
+                <div class="card-game">
+                    <img src="6e217abc7f5bb5d0dc56e68752193a11_5c51574f5f2f216f9ef25a0d08fa6400.avif" alt="">
+                </div>
+            </div>
+
+            <div class="col-6 col-sm-4 col-md-3 col-lg-2">
+                <div class="card-game">
+                    <img src="OnePiecePoster.jpg" alt="">
+                </div>
+            </div>
+
+            <div class="col-6 col-sm-4 col-md-3 col-lg-2">
+                <div class="card-game">
+                    <img src="pokemon.jpg" alt="">
+                </div>
+            </div>
+
+        </div>
+    </section>
+
+
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+
+</html>
